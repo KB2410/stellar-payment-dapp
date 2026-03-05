@@ -1,0 +1,25 @@
+{
+  "name": "stellar-payment-dapp",
+  "version": "1.0.0",
+  "description": "A simple payment dApp built on the Stellar Testnet",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [
+    "stellar",
+    "payment",
+    "dapp",
+    "blockchain"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@stellar/freighter-api": "^6.0.1",
+    "@stellar/stellar-sdk": "^14.6.1"
+  },
+  "devDependencies": {
+    "vite": "^7.3.1"
+  }
+}
