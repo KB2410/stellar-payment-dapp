@@ -8,7 +8,7 @@ import {
   isConnected,
   isAllowed,
   requestAccess,
-  getPublicKey,
+  getAddress,
   signTransaction,
 } from '@stellar/freighter-api';
 
@@ -127,7 +127,7 @@ function showDashboard(publicKey, readOnly = false) {
 async function connectWallet() {
   try {
     // Check if Freighter is installed
-    const connected = await isConnected();
+    const { isConnected: connected } = await isConnected();
     if (!connected) {
       showToast(
         'Freighter wallet not detected. <a href="https://freighter.app" target="_blank">Install it here</a>.',
@@ -137,14 +137,24 @@ async function connectWallet() {
     }
 
     // Check if already allowed or request access
-    const allowed = await isAllowed();
+    const { isAllowed: allowed } = await isAllowed();
     if (!allowed) {
-      await requestAccess();
+      const { address: reqAddr, error: reqErr } = await requestAccess();
+      if (reqErr) {
+        showToast(`Access denied: ${reqErr}`, 'error');
+        return;
+      }
+      if (reqAddr) {
+        showDashboard(reqAddr, false);
+        showToast('Wallet connected successfully!', 'success');
+        await Promise.all([loadBalance(), loadTransactionHistory()]);
+        return;
+      }
     }
 
-    // Get the public key
-    const publicKey = await getPublicKey();
-    if (!publicKey) {
+    // Get the public key via getAddress
+    const { address: publicKey, error: addrErr } = await getAddress();
+    if (addrErr || !publicKey) {
       showToast('Could not retrieve public key from Freighter.', 'error');
       return;
     }
@@ -331,12 +341,17 @@ async function sendPayment(e) {
     const tx = txBuilder.setTimeout(60).build();
 
     // Sign with Freighter
-    const signedXDR = await signTransaction(tx.toXDR(), {
+    const { signedTxXdr, error: signErr } = await signTransaction(tx.toXDR(), {
       networkPassphrase: NETWORK_PASSPHRASE,
     });
 
+    if (signErr || !signedTxXdr) {
+      showToast('Transaction signing was cancelled or failed.', 'error');
+      return;
+    }
+
     // Submit transaction
-    const txObj = StellarSdk.TransactionBuilder.fromXDR(signedXDR, NETWORK_PASSPHRASE);
+    const txObj = StellarSdk.TransactionBuilder.fromXDR(signedTxXdr, NETWORK_PASSPHRASE);
     const result = await server.submitTransaction(txObj);
 
     showToast(
@@ -504,11 +519,11 @@ $refreshHistoryBtn.addEventListener('click', loadTransactionHistory);
 (async function init() {
   // Check if Freighter is already connected
   try {
-    const connected = await isConnected();
+    const { isConnected: connected } = await isConnected();
     if (connected) {
-      const allowed = await isAllowed();
+      const { isAllowed: allowed } = await isAllowed();
       if (allowed) {
-        const publicKey = await getPublicKey();
+        const { address: publicKey } = await getAddress();
         if (publicKey) {
           showDashboard(publicKey, false);
           await Promise.all([loadBalance(), loadTransactionHistory()]);
