@@ -1,18 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Stellar Payment dApp — Send XLM on Testnet</title>
-  <meta name="description" content="A simple decentralized payment application built on the Stellar Testnet. Connect your Freighter wallet, send XLM, and view transaction history." />
+  <meta name="description"
+    content="A simple decentralized payment application built on the Stellar Testnet. Connect your Freighter wallet, send XLM, and view transaction history." />
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
 
   <link rel="stylesheet" href="/styles.css" />
 </head>
+
 <body>
   <!-- Animated background -->
   <div class="bg-grid"></div>
@@ -28,13 +32,13 @@
     <div class="header__brand">
       <div class="header__logo">
         <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="20" cy="20" r="18" stroke="url(#logo-grad)" stroke-width="2.5"/>
-          <path d="M12 20 L20 12 L28 20 L20 28 Z" fill="url(#logo-grad)" opacity="0.8"/>
-          <path d="M16 20 L20 16 L24 20 L20 24 Z" fill="#0f0f1a"/>
+          <circle cx="20" cy="20" r="18" stroke="url(#logo-grad)" stroke-width="2.5" />
+          <path d="M12 20 L20 12 L28 20 L20 28 Z" fill="url(#logo-grad)" opacity="0.8" />
+          <path d="M16 20 L20 16 L24 20 L20 24 Z" fill="#0f0f1a" />
           <defs>
             <linearGradient id="logo-grad" x1="0" y1="0" x2="40" y2="40">
-              <stop stop-color="#00d4aa"/>
-              <stop offset="1" stop-color="#7c5cfc"/>
+              <stop stop-color="#00d4aa" />
+              <stop offset="1" stop-color="#7c5cfc" />
             </linearGradient>
           </defs>
         </svg>
@@ -51,7 +55,8 @@
       </span>
       <button class="btn btn--primary" id="connect-btn">
         <svg class="btn__icon" viewBox="0 0 20 20" fill="currentColor">
-          <path d="M17.5 12.5V15a2.5 2.5 0 01-2.5 2.5H5A2.5 2.5 0 012.5 15V5A2.5 2.5 0 015 2.5h2.5M12.5 2.5h5v5M8.333 11.667L17.5 2.5"/>
+          <path
+            d="M17.5 12.5V15a2.5 2.5 0 01-2.5 2.5H5A2.5 2.5 0 012.5 15V5A2.5 2.5 0 015 2.5h2.5M12.5 2.5h5v5M8.333 11.667L17.5 2.5" />
         </svg>
         <span id="connect-btn-text">Connect Wallet</span>
       </button>
@@ -65,27 +70,43 @@
       <div class="welcome__content">
         <div class="welcome__icon">
           <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="40" cy="40" r="36" stroke="url(#welcome-grad)" stroke-width="2" stroke-dasharray="6 4"/>
-            <path d="M25 40 L40 25 L55 40 L40 55 Z" fill="url(#welcome-grad)" opacity="0.15"/>
-            <path d="M32 40 L40 32 L48 40 L40 48 Z" fill="url(#welcome-grad)" opacity="0.4"/>
-            <path d="M36 40 L40 36 L44 40 L40 44 Z" fill="url(#welcome-grad)"/>
+            <circle cx="40" cy="40" r="36" stroke="url(#welcome-grad)" stroke-width="2" stroke-dasharray="6 4" />
+            <path d="M25 40 L40 25 L55 40 L40 55 Z" fill="url(#welcome-grad)" opacity="0.15" />
+            <path d="M32 40 L40 32 L48 40 L40 48 Z" fill="url(#welcome-grad)" opacity="0.4" />
+            <path d="M36 40 L40 36 L44 40 L40 44 Z" fill="url(#welcome-grad)" />
             <defs>
               <linearGradient id="welcome-grad" x1="0" y1="0" x2="80" y2="80">
-                <stop stop-color="#00d4aa"/>
-                <stop offset="1" stop-color="#7c5cfc"/>
+                <stop stop-color="#00d4aa" />
+                <stop offset="1" stop-color="#7c5cfc" />
               </linearGradient>
             </defs>
           </svg>
         </div>
         <h2 class="welcome__title">Welcome to StellarPay</h2>
-        <p class="welcome__desc">Connect your Freighter wallet to send and receive XLM on the Stellar Testnet. Fast, free, and secure.</p>
+        <p class="welcome__desc">Connect your Freighter wallet or enter your public key to view your balance and
+          transaction history on the Stellar Testnet.</p>
         <button class="btn btn--large btn--gradient" id="welcome-connect-btn">
           <svg class="btn__icon" viewBox="0 0 20 20" fill="currentColor">
-            <path d="M17.5 12.5V15a2.5 2.5 0 01-2.5 2.5H5A2.5 2.5 0 012.5 15V5A2.5 2.5 0 015 2.5h2.5M12.5 2.5h5v5M8.333 11.667L17.5 2.5"/>
+            <path
+              d="M17.5 12.5V15a2.5 2.5 0 01-2.5 2.5H5A2.5 2.5 0 012.5 15V5A2.5 2.5 0 015 2.5h2.5M12.5 2.5h5v5M8.333 11.667L17.5 2.5" />
           </svg>
           Connect Freighter Wallet
         </button>
-        <p class="welcome__hint">Don't have Freighter? <a href="https://www.freighter.app/" target="_blank" rel="noopener">Download it here →</a></p>
+
+        <div class="welcome__divider">
+          <span>or enter your public key</span>
+        </div>
+
+        <div class="welcome__manual">
+          <input class="form__input" type="text" id="manual-pubkey" placeholder="G... (Stellar public key)"
+            spellcheck="false" />
+          <button class="btn btn--outline btn--large" id="manual-connect-btn">
+            View Dashboard
+          </button>
+        </div>
+
+        <p class="welcome__hint">Don't have Freighter? <a href="https://www.freighter.app/" target="_blank"
+            rel="noopener">Download it here →</a></p>
       </div>
     </section>
 
@@ -98,8 +119,10 @@
             <span class="card__label">Connected Account</span>
             <button class="btn btn--ghost btn--sm" id="copy-address-btn" title="Copy address">
               <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16">
-                <path d="M7 3.5A1.5 1.5 0 018.5 2h3.879a1.5 1.5 0 011.06.44l3.122 3.12A1.5 1.5 0 0117 6.622V12.5a1.5 1.5 0 01-1.5 1.5h-1v-3.379a3 3 0 00-.879-2.121L10.5 5.379A3 3 0 008.379 4.5H7v-1z"/>
-                <path d="M4.5 6A1.5 1.5 0 003 7.5v9A1.5 1.5 0 004.5 18h7a1.5 1.5 0 001.5-1.5v-5.879a1.5 1.5 0 00-.44-1.06L9.44 6.44A1.5 1.5 0 008.378 6H4.5z"/>
+                <path
+                  d="M7 3.5A1.5 1.5 0 018.5 2h3.879a1.5 1.5 0 011.06.44l3.122 3.12A1.5 1.5 0 0117 6.622V12.5a1.5 1.5 0 01-1.5 1.5h-1v-3.379a3 3 0 00-.879-2.121L10.5 5.379A3 3 0 008.379 4.5H7v-1z" />
+                <path
+                  d="M4.5 6A1.5 1.5 0 003 7.5v9A1.5 1.5 0 004.5 18h7a1.5 1.5 0 001.5-1.5v-5.879a1.5 1.5 0 00-.44-1.06L9.44 6.44A1.5 1.5 0 008.378 6H4.5z" />
               </svg>
             </button>
           </div>
@@ -111,7 +134,9 @@
             <span class="card__label">XLM Balance</span>
             <button class="btn btn--ghost btn--sm" id="refresh-balance-btn" title="Refresh balance">
               <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16">
-                <path fill-rule="evenodd" d="M15.312 11.424a5.5 5.5 0 01-9.201 2.466l-.312-.311h2.433a.75.75 0 000-1.5H4.598a.75.75 0 00-.75.75v3.634a.75.75 0 001.5 0v-2.033l.312.311a7 7 0 0011.712-3.138.75.75 0 00-1.449-.39zm-5.624-8.2a7 7 0 00-5.376 2.588V3.75a.75.75 0 00-1.5 0v3.634a.75.75 0 00.75.75H7.196a.75.75 0 000-1.5H4.763a5.5 5.5 0 019.201-2.466.75.75 0 101.06-1.06A7 7 0 009.688 3.224z" clip-rule="evenodd"/>
+                <path fill-rule="evenodd"
+                  d="M15.312 11.424a5.5 5.5 0 01-9.201 2.466l-.312-.311h2.433a.75.75 0 000-1.5H4.598a.75.75 0 00-.75.75v3.634a.75.75 0 001.5 0v-2.033l.312.311a7 7 0 0011.712-3.138.75.75 0 00-1.449-.39zm-5.624-8.2a7 7 0 00-5.376 2.588V3.75a.75.75 0 00-1.5 0v3.634a.75.75 0 00.75.75H7.196a.75.75 0 000-1.5H4.763a5.5 5.5 0 019.201-2.466.75.75 0 101.06-1.06A7 7 0 009.688 3.224z"
+                  clip-rule="evenodd" />
               </svg>
             </button>
           </div>
@@ -128,7 +153,8 @@
           <p class="card__fund-desc">Get free testnet XLM from Friendbot</p>
           <button class="btn btn--outline btn--sm" id="fund-btn">
             <svg class="btn__icon" viewBox="0 0 20 20" fill="currentColor" width="14" height="14">
-              <path d="M10.75 4.75a.75.75 0 00-1.5 0v4.5h-4.5a.75.75 0 000 1.5h4.5v4.5a.75.75 0 001.5 0v-4.5h4.5a.75.75 0 000-1.5h-4.5v-4.5z"/>
+              <path
+                d="M10.75 4.75a.75.75 0 00-1.5 0v4.5h-4.5a.75.75 0 000 1.5h4.5v4.5a.75.75 0 001.5 0v-4.5h4.5a.75.75 0 000-1.5h-4.5v-4.5z" />
             </svg>
             Fund with Friendbot
           </button>
@@ -139,53 +165,33 @@
       <div class="card card--send">
         <h2 class="card__title">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
-            <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
           Send Payment
         </h2>
         <form id="payment-form" class="form" autocomplete="off">
           <div class="form__group">
             <label class="form__label" for="destination">Destination Address</label>
-            <input
-              class="form__input"
-              type="text"
-              id="destination"
-              name="destination"
-              placeholder="G... (Stellar public key)"
-              required
-              spellcheck="false"
-            />
+            <input class="form__input" type="text" id="destination" name="destination"
+              placeholder="G... (Stellar public key)" required spellcheck="false" />
           </div>
           <div class="form__row">
             <div class="form__group form__group--amount">
               <label class="form__label" for="amount">Amount (XLM)</label>
-              <input
-                class="form__input"
-                type="number"
-                id="amount"
-                name="amount"
-                placeholder="0.00"
-                min="0.0000001"
-                step="any"
-                required
-              />
+              <input class="form__input" type="number" id="amount" name="amount" placeholder="0.00" min="0.0000001"
+                step="any" required />
             </div>
             <div class="form__group form__group--memo">
               <label class="form__label" for="memo">Memo <span class="form__optional">(optional)</span></label>
-              <input
-                class="form__input"
-                type="text"
-                id="memo"
-                name="memo"
-                placeholder="Payment note..."
-                maxlength="28"
-              />
+              <input class="form__input" type="text" id="memo" name="memo" placeholder="Payment note..."
+                maxlength="28" />
             </div>
           </div>
           <button class="btn btn--gradient btn--full" type="submit" id="send-btn">
             <span class="btn__content" id="send-btn-content">
               <svg class="btn__icon" viewBox="0 0 20 20" fill="currentColor" width="18" height="18">
-                <path d="M3.105 2.289a.75.75 0 00-.826.95l1.414 4.925A1.5 1.5 0 005.135 9.25h6.115a.75.75 0 010 1.5H5.135a1.5 1.5 0 00-1.442 1.086l-1.414 4.926a.75.75 0 00.826.95 28.896 28.896 0 0015.293-7.154.75.75 0 000-1.115A28.897 28.897 0 003.105 2.289z"/>
+                <path
+                  d="M3.105 2.289a.75.75 0 00-.826.95l1.414 4.925A1.5 1.5 0 005.135 9.25h6.115a.75.75 0 010 1.5H5.135a1.5 1.5 0 00-1.442 1.086l-1.414 4.926a.75.75 0 00.826.95 28.896 28.896 0 0015.293-7.154.75.75 0 000-1.115A28.897 28.897 0 003.105 2.289z" />
               </svg>
               Send Payment
             </span>
@@ -202,20 +208,25 @@
         <div class="card__header">
           <h2 class="card__title">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
-              <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
             Recent Transactions
           </h2>
           <button class="btn btn--ghost btn--sm" id="refresh-history-btn" title="Refresh">
             <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16">
-              <path fill-rule="evenodd" d="M15.312 11.424a5.5 5.5 0 01-9.201 2.466l-.312-.311h2.433a.75.75 0 000-1.5H4.598a.75.75 0 00-.75.75v3.634a.75.75 0 001.5 0v-2.033l.312.311a7 7 0 0011.712-3.138.75.75 0 00-1.449-.39zm-5.624-8.2a7 7 0 00-5.376 2.588V3.75a.75.75 0 00-1.5 0v3.634a.75.75 0 00.75.75H7.196a.75.75 0 000-1.5H4.763a5.5 5.5 0 019.201-2.466.75.75 0 101.06-1.06A7 7 0 009.688 3.224z" clip-rule="evenodd"/>
+              <path fill-rule="evenodd"
+                d="M15.312 11.424a5.5 5.5 0 01-9.201 2.466l-.312-.311h2.433a.75.75 0 000-1.5H4.598a.75.75 0 00-.75.75v3.634a.75.75 0 001.5 0v-2.033l.312.311a7 7 0 0011.712-3.138.75.75 0 00-1.449-.39zm-5.624-8.2a7 7 0 00-5.376 2.588V3.75a.75.75 0 00-1.5 0v3.634a.75.75 0 00.75.75H7.196a.75.75 0 000-1.5H4.763a5.5 5.5 0 019.201-2.466.75.75 0 101.06-1.06A7 7 0 009.688 3.224z"
+                clip-rule="evenodd" />
             </svg>
           </button>
         </div>
         <div id="history-list" class="history">
           <div class="history__empty">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="40" height="40" opacity="0.3">
-              <path d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" stroke-linecap="round" stroke-linejoin="round"/>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="40" height="40"
+              opacity="0.3">
+              <path
+                d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"
+                stroke-linecap="round" stroke-linejoin="round" />
             </svg>
             <p>No transactions yet</p>
           </div>
@@ -233,9 +244,11 @@
 
   <!-- Footer -->
   <footer class="footer">
-    <p>Built on <a href="https://stellar.org" target="_blank" rel="noopener">Stellar</a> Testnet &bull; Powered by <a href="https://freighter.app" target="_blank" rel="noopener">Freighter</a></p>
+    <p>Built on <a href="https://stellar.org" target="_blank" rel="noopener">Stellar</a> Testnet &bull; Powered by <a
+        href="https://freighter.app" target="_blank" rel="noopener">Freighter</a></p>
   </footer>
 
   <script type="module" src="/app.js"></script>
 </body>
+
 </html>

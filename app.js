@@ -20,11 +20,14 @@ const server = new StellarSdk.Horizon.Server(HORIZON_URL);
 
 // ---------- State ----------
 let connectedPublicKey = null;
+let isReadOnly = false; // true when connected via manual pubkey (no Freighter signing)
 
 // ---------- DOM Elements ----------
 const $connectBtn = document.getElementById('connect-btn');
 const $connectBtnText = document.getElementById('connect-btn-text');
 const $welcomeConnectBtn = document.getElementById('welcome-connect-btn');
+const $manualPubkeyInput = document.getElementById('manual-pubkey');
+const $manualConnectBtn = document.getElementById('manual-connect-btn');
 const $welcomeSection = document.getElementById('welcome-section');
 const $dashboardSection = document.getElementById('dashboard-section');
 const $accountAddress = document.getElementById('account-address');
@@ -96,6 +99,31 @@ function setLoading(button, loading) {
 // ============================================================
 // WALLET CONNECTION
 // ============================================================
+
+// Shared helper to show the dashboard once a public key is set
+function showDashboard(publicKey, readOnly = false) {
+  connectedPublicKey = publicKey;
+  isReadOnly = readOnly;
+
+  $welcomeSection.classList.add('hidden');
+  $dashboardSection.classList.remove('hidden');
+  $accountAddress.textContent = truncateAddress(publicKey);
+  $accountAddress.title = publicKey;
+  $connectBtnText.textContent = truncateAddress(publicKey);
+
+  // Show / hide read-only banner
+  const existingBanner = document.getElementById('readonly-banner');
+  if (existingBanner) existingBanner.remove();
+
+  if (readOnly) {
+    const banner = document.createElement('div');
+    banner.className = 'readonly-banner';
+    banner.id = 'readonly-banner';
+    banner.innerHTML = '⚠️ Read-only mode — connect Freighter to send payments';
+    $dashboardSection.prepend(banner);
+  }
+}
+
 async function connectWallet() {
   try {
     // Check if Freighter is installed
@@ -121,15 +149,7 @@ async function connectWallet() {
       return;
     }
 
-    connectedPublicKey = publicKey;
-
-    // Update UI
-    $welcomeSection.classList.add('hidden');
-    $dashboardSection.classList.remove('hidden');
-    $accountAddress.textContent = truncateAddress(publicKey);
-    $accountAddress.title = publicKey;
-    $connectBtnText.textContent = truncateAddress(publicKey);
-
+    showDashboard(publicKey, false);
     showToast('Wallet connected successfully!', 'success');
 
     // Load account data
@@ -140,13 +160,36 @@ async function connectWallet() {
   }
 }
 
+async function connectManual() {
+  const pubkey = $manualPubkeyInput.value.trim();
+
+  if (!pubkey) {
+    showToast('Please enter a Stellar public key.', 'error');
+    return;
+  }
+
+  if (!StellarSdk.StrKey.isValidEd25519PublicKey(pubkey)) {
+    showToast('Invalid public key. Must start with G and be 56 characters.', 'error');
+    return;
+  }
+
+  showDashboard(pubkey, true);
+  showToast('Connected in read-only mode. Balance and history loaded!', 'info');
+
+  await Promise.all([loadBalance(), loadTransactionHistory()]);
+}
+
 function disconnectWallet() {
   connectedPublicKey = null;
+  isReadOnly = false;
   $dashboardSection.classList.add('hidden');
   $welcomeSection.classList.remove('hidden');
   $connectBtnText.textContent = 'Connect Wallet';
   $xlmBalance.textContent = '0.00';
   $accountAddress.textContent = '—';
+  $manualPubkeyInput.value = '';
+  const banner = document.getElementById('readonly-banner');
+  if (banner) banner.remove();
   showToast('Wallet disconnected.', 'info');
 }
 
@@ -212,6 +255,11 @@ async function sendPayment(e) {
 
   if (!connectedPublicKey) {
     showToast('Please connect your wallet first.', 'error');
+    return;
+  }
+
+  if (isReadOnly) {
+    showToast('Sending payments requires the Freighter wallet extension. Please reconnect with Freighter.', 'error');
     return;
   }
 
@@ -439,6 +487,10 @@ async function copyAddress() {
 // ============================================================
 $connectBtn.addEventListener('click', connectWallet);
 $welcomeConnectBtn.addEventListener('click', connectWallet);
+$manualConnectBtn.addEventListener('click', connectManual);
+$manualPubkeyInput.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') { e.preventDefault(); connectManual(); }
+});
 $disconnectBtn.addEventListener('click', disconnectWallet);
 $copyAddressBtn.addEventListener('click', copyAddress);
 $refreshBalanceBtn.addEventListener('click', loadBalance);
@@ -458,12 +510,7 @@ $refreshHistoryBtn.addEventListener('click', loadTransactionHistory);
       if (allowed) {
         const publicKey = await getPublicKey();
         if (publicKey) {
-          connectedPublicKey = publicKey;
-          $welcomeSection.classList.add('hidden');
-          $dashboardSection.classList.remove('hidden');
-          $accountAddress.textContent = truncateAddress(publicKey);
-          $accountAddress.title = publicKey;
-          $connectBtnText.textContent = truncateAddress(publicKey);
+          showDashboard(publicKey, false);
           await Promise.all([loadBalance(), loadTransactionHistory()]);
         }
       }
